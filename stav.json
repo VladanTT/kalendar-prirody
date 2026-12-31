@@ -1,5 +1,7 @@
 {
  "kontrola": "2026-12-31",
  "zmeny": [],
- "chyby": []
+ "chyby": [
+  "https://www.sav.sk/rss/: URLError(ConnectionRefusedError(111, 'Connection refused'))"
+ ]
 }
