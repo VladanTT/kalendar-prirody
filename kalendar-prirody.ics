@@ -1,0 +1,298 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendar//Kalendar prirody SK//SK
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kalendár prírody
+X-WR-CALDESC:Zvyčajné termíny prírodných úkazov na Slovensku
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:snezienky-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Kvitnú snežienky
+DESCRIPTION:Prvé snežienky zvyčajne vykúkajú spod lístia. Jar už o s
+ ebe dáva vedieť.\nZdroj: SHMÚ a hlásenia včelárov
+URL:https://shmu.sk/sk/?id=1723&page=2049
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:skovranky-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Vracajú sa škovránky
+DESCRIPTION:Nad poľami sa zvyčajne ozývajú prvé škovránky a pridáva
+ jú sa škorce.\nZdroj: SOS/BirdLife Slovensko\, TASR
+URL:https://www.teraz.sk/slovensko/vtaky-prilietaju-na-jar-postupne-avo/863
+ 925-clanok.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lieska-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Kvitne lieska
+DESCRIPTION:Lieska zvyčajne rozvešiava zlaté jahňady. Včely majú prv
+ ú hostinu.\nZdroj: SHMÚ a hlásenia včelárov
+URL:https://shmu.sk/sk/?id=1723&page=2049
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bociany-prilet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Vracajú sa bociany
+DESCRIPTION:Pozri sa na komíny. Bociany sa v týchto dňoch zvyčajne vrac
+ ajú na svoje hniezda.\nZdroj: SOS/BirdLife Slovensko\, Meteopress
+URL:https://www.ssd.sk/buxus/docs/dokumenty/o_nas/zivotne_prostredie/Brozur
+ a_Bocian_Biely_na_Slovensku.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:zaby-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Žaby idú k vode
+DESCRIPTION:Žaby zvyčajne putujú k jazierkam. Večer pri lese jazdi poma
+ lšie.\nZdroj: Štátna ochrana prírody SR
+URL:https://rcoppresov.sopsr.sk/zacina-migracia-ziab/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:poniklece-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Kvitnú poniklece
+DESCRIPTION:Na slnečných stráňach zvyčajne kvitnú fialové poniklece.
+  Kochaj sa\, ale netrhaj.\nZdroj: Štátna ochrana prírody SR
+URL:https://chkobielekarpaty.sopsr.sk/jarna-magia-v-nasom-regione-rozkvitaj
+ u-vzacne-poniklece/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:safrany-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Šafrany pod Tatrami
+DESCRIPTION:Lúky pod Tatrami sa zvyčajne zafarbia do fialova. Kvitne šaf
+ ran spišský.\nZdroj: TANAP a Národný park Slovenský raj\, TASR
+URL:https://www.teraz.sk/import/tatry-safran-spissky/191342-clanok.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pupavy-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:Kvitnú púpavy
+DESCRIPTION:Trávniky zvyčajne dostávajú žlté bodky. Púpavy sa hlási
+ a o slovo.\nZdroj: Časopis Včelárstvo a hlásenia včelárov
+URL:https://www.ivcelarskepotreby.sk/kalendarium-vcelara-april-25
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lastovicky-prilet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Vracajú sa lastovičky
+DESCRIPTION:Lastovičky bývajú v týchto dňoch späť z Afriky. Na sever
+ e si na ne ešte chvíľu počkajú.\nZdroj: Geografický časopis SAV
+URL:https://www.sav.sk/journals/uploads/05191009GC_1986_4_3_Kurpelova.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ceresne-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Kvitnú čerešne
+DESCRIPTION:Čerešne sa zvyčajne obliekajú do bielej. Vo vyšších polo
+ hách zakvitnú o niečo neskôr.\nZdroj: SHMÚ\, TASR a hlásenia včelá
+ rov
+URL:https://www.teraz.sk/pocasie/v-poslednych-rokoch-je-narocne-najs/875162
+ -clanok.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sviste-budenie-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Svište sa budia
+DESCRIPTION:V Tatrách sa po polroku zvyčajne budia svište a púšťajú 
+ sa do jarného upratovania.\nZdroj: STVR\, Ochrana dravcov na Slovensku
+URL:https://spravy.stvr.sk/2026/10/pol-roka-prespia-v-nore-ich-tep-klesne-n
+ a-pat-uderov-za-minutu-sviste-sa-pripravuju-na-zimu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kukucka-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Kuká kukučka
+DESCRIPTION:Započúvaj sa do lesa. Kukučka sa zvyčajne ozýva práve ter
+ az.\nZdroj: Geografický časopis SAV
+URL:https://www.sav.sk/journals/uploads/05191009GC_1986_4_3_Kurpelova.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jablone-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Kvitnú jablone
+DESCRIPTION:Sady voňajú a bzučia. Jablone bývajú v ružovo-bielom.\nZd
+ roj: Časopis Včelárstvo a hlásenia včelárov
+URL:https://www.ivcelarskepotreby.sk/kalendarium-vcelara-april-25
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dazdovniky-prilet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Vracajú sa dážďovníky
+DESCRIPTION:Nad strechami zvyčajne znova počuť dážďovníky. Patria me
+ dzi posledných navrátilcov.\nZdroj: BROZ\, Národná zoo Bojnice
+URL:https://broz.sk/en/dazdovnik-obycajny/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:agat-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Kvitne agát
+DESCRIPTION:Vzduch zvyčajne vonia po agáte. Včelári majú plné ruky pr
+ áce.\nZdroj: Arborétum Doľany a hlásenia včelárov
+URL:https://www.spolokdolany.sk/arboretum-dolany/agat-biely-robinia
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lipa-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:Kvitne lipa
+DESCRIPTION:Postoj chvíľu pod lipou. Práve teraz zvyčajne najkrajšie v
+ onia.\nZdroj: SHMÚ a hlásenia včelárov
+URL:https://www.shmu.sk/File/ExtraFiles/KMIS/publikacie/1753944205_Bulletin
+ _06_2025_prac_ver.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:svetlusky-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Svietia svetlušky
+DESCRIPTION:Vyber sa po západe slnka k lesu. Svetlušky zvyčajne tancujú
+  práve teraz.\nZdroj: Pozorovania pri Bratislave\, Fajront
+URL:https://petrus.sk/260703-fireflies/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cucoriedky-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Zrejú čučoriedky
+DESCRIPTION:V lesoch zvyčajne modrajú čučoriedky. Zober si hrnček aj t
+ rpezlivosť.\nZdroj: SHMÚ\, Ekočlovek
+URL:https://www.shmu.sk/File/ExtraFiles/KMIS/publikacie/1753944205_Bulletin
+ _06_2025_prac_ver.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dazdovniky-odlet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Odlietajú dážďovníky
+DESCRIPTION:Na sídliskách zvyčajne stíchne. Dážďovníky odlietajú a
+ ko prvé.\nZdroj: SOS/BirdLife Slovensko\, BROZ
+URL:https://dennikn.sk/minuta/5500796/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bociany-odlet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Odlietajú bociany
+DESCRIPTION:Bociany sa zvyčajne zhromažďujú na lúkach a chystajú sa n
+ a dlhú cestu do Afriky.\nZdroj: SOS/BirdLife Slovensko
+URL:https://dennikn.sk/minuta/5500796/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ruja-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Jelenia ruja
+DESCRIPTION:Za súmraku sa z hôr zvyčajne ozýva ručanie jeleňov.\nZdro
+ j: ROY\, iMeteo
+URL:https://www.roy.sk/n/kedy-je-ruja-jelen-ruja-obdobie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lastovicky-odlet-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:Odlietajú lastovičky
+DESCRIPTION:Lastovičky a belorítky sa zvyčajne lúčia. Uvidíme sa zase
+  na jar.\nZdroj: Meteopress\, zoológ Ján Kicko
+URL:https://www.meteopress.sk/koniec-leta-je-obdobim-odletu-stahovavych-vta
+ kov/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sviste-spanok-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Svište idú spať
+DESCRIPTION:Svište si v týchto dňoch zvyčajne zatvárajú nory. Dobrú 
+ noc\, vidíme sa v apríli.\nZdroj: STVR\, TANAP
+URL:https://spravy.stvr.sk/2026/10/pol-roka-prespia-v-nore-ich-tep-klesne-n
+ a-pat-uderov-za-minutu-sviste-sa-pripravuju-na-zimu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:buciny-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Farebné bučiny
+DESCRIPTION:Bukové lesy zvyčajne žiaria do zlata a medi. Ideálny čas n
+ a prechádzku.\nZdroj: Povetrie\, Na túru s NATUROU
+URL:https://www.povetrie.sk/2025-10/preco-listy-na-jesen-menia-farbu-a-kedy
+ -sa-to-prejavuje-v-roznych-oblastiach-slovenska/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:farby-niziny-2027@kalendar-prirody
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Farby v nížinách
+DESCRIPTION:Jeseň zišla z hôr. Teraz sa zvyčajne najkrajšie farbia les
+ y nad nížinami\, napríklad Malé Karpaty.\nZdroj: Povetrie\, Na túru s
+  NATUROU
+URL:https://www.povetrie.sk/2025-10/preco-listy-na-jesen-menia-farbu-a-kedy
+ -sa-to-prejavuje-v-roznych-oblastiach-slovenska/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
