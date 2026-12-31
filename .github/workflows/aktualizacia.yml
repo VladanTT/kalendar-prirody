@@ -1,0 +1,32 @@
+# Rozvrh platí až po presunutí do hlavnej vetvy main.
+name: Aktualizácia kalendára
+on:
+  schedule:
+    - cron: "17 4 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aktualizacia
+jobs:
+  aktualizacia:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: python3 test_pravidla.py
+      - run: npm install -g @github/copilot@1.0.129 || echo "Copilot sa nenainštaloval, pokračuje sa bez článkov"
+      - run: python3 aktualizuj.py --zapis
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      - name: Uložiť
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posuny.json stav.json kalendar-prirody.ics
+          git commit -m "Kontrola $(date +%F)" || exit 0
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase origin main && git push origin HEAD:main

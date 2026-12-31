@@ -6,13 +6,16 @@ permissions:
   contents: read
 jobs:
   prehratie:
+    strategy:
+      matrix: {rok: [2025, 2026]}
+    name: rok${{ matrix.rok }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
-      - run: python3 aktualizuj.py --prehraj 2026
-      - run: python3 aktualizuj.py --prehraj 2025
+      - run: python3 test_pravidla.py
+      - run: python3 aktualizuj.py --prehraj ${{ matrix.rok }}
   dnes:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -26,3 +29,4 @@ jobs:
         run: |
           python3 aktualizuj.py
           python3 test_copilot.py
+          python3 aktualizuj.py --zapis >/dev/null 2>&1; cat stav.json; git diff --stat

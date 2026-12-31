@@ -21,7 +21,7 @@ OKRESY = set("""Bratislava I|Bratislava II|Bratislava III|Bratislava IV|Bratisla
 Dunajská Streda|Galanta|Hlohovec|Piešťany|Senica|Skalica|Trnava|Komárno|Levice|Nitra|Nové Zámky|Šaľa|Topoľčany|
 Zlaté Moravce|Bánovce nad Bebravou|Ilava|Myjava|Nové Mesto nad Váhom|Partizánske|Považská Bystrica|Prievidza|
 Púchov|Trenčín""".replace("\n", "").split("|"))
-# kľúč: (číslo druhu na iNaturaliste, kraje, riadi sa teplom, názvy na včelstvo.sk)
+# kľúč: (číslo alebo názov druhu na iNaturaliste, kraje, riadi sa teplom, názvy na včelstvo.sk)
 SLEDOVANE = {
     "snezienky": (51606, ZAPAD, True, ()), "skovranky": (7347, ZAPAD, False, ()),
     "lieska": (54491, ZAPAD, True, ("Lieska obyčajná",)), "bociany-prilet": (4733, ZAPAD, False, ()),
@@ -31,6 +31,9 @@ SLEDOVANE = {
     "kukucka": (1907, ZAPAD, False, ()), "jablone": (54500, ZAPAD, True, ("Jabloň",)),
     "dazdovniky-prilet": (6638, ZAPAD, False, ()), "agat": (56088, ZAPAD, True, ("Agát biely",)),
     "lipa": (54856, ZAPAD, True, ("Lipa malolistá", "Lipa veľkolistá")), "svetlusky": (47731, ZAPAD, True, ()),
+    "motyle": ("Gonepteryx rhamni", ZAPAD, True, ()), "cmeliaky": ("Bombus", ZAPAD, True, ()),
+    "jezkovia-budenie": ("Erinaceus", ZAPAD, True, ()), "zeriavy": ("Grus grus", ZAPAD, False, ()),
+    "husi-prilet": ("Anser", ZAPAD, False, ()),
 }
 KANALY = ["https://chkomalekarpaty.sopsr.sk/feed/", "https://chkobielekarpaty.sopsr.sk/feed/", "https://daphne.sk/feed/",
           "https://www.teraz.sk/rss/regiony.rss", "https://www.teraz.sk/rss/slovensko.rss", "https://www.teraz.sk/rss/magazin.rss"]
@@ -39,10 +42,18 @@ den = lambda n: dt.timedelta(n)
 
 
 def stiahni(url):
-    time.sleep(1.1)
     r = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(r, timeout=40) as f:
-        return f.read()
+    for pokus in range(4):
+        time.sleep(1.1 + 5 * pokus)
+        try:
+            with urllib.request.urlopen(r, timeout=30) as f:
+                return f.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or pokus == 3:
+                raise
+        except OSError:
+            if pokus == 3:
+                raise
 
 
 def stranka(url):
@@ -61,7 +72,7 @@ def stranka(url):
 
 
 def inaturalist(druh, kraje, od, do):
-    q = dict(taxon_id=druh, place_id=kraje, d1=od, d2=do, verifiable="true", per_page=200, order_by="observed_on", order="asc")
+    q = {"taxon_name" if isinstance(druh, str) else "taxon_id": druh} | dict(place_id=kraje, d1=od, d2=do, verifiable="true", per_page=200, order_by="observed_on", order="asc")
     out, strana = [], 1
     while True:
         j = json.loads(stiahni("https://api.inaturalist.org/v1/observations?" + urllib.parse.urlencode({**q, "page": strana})))
@@ -199,9 +210,9 @@ def dokazy(k, zvyk, dnes, z):
         if k in z["inat"]:
             p = [o for o in z["inat"][k] if dnes - den(10) < o[0] <= dnes and o[1] <= dnes]
             if len(p) >= 3 and len({o[2] for o in p}) >= 2 and len({o[0] for o in p}) >= 2:
-                ano.append(f"iNaturalist: {len(p)} pozorovaní, {len({o[2] for o in p})} ľudia")
+                ano.append(f"iNaturalist: pozorovaní {len(p)}, ľudí {len({o[2] for o in p})}")
             else:
-                nie.append(f"iNaturalist: iba {len(p)} pozorovaní")
+                nie.append(f"iNaturalist: pozorovaní iba {len(p)}")
         t = z["teplo"].get(kraje)
         if na_teplo and t:
             teraz = teplo(t, dnes)
@@ -225,21 +236,29 @@ def dokazy(k, zvyk, dnes, z):
 def krok(dnes, udalosti, posuny, z):
     """Jedna kontrola. Upraví posuny daného roka a vráti zoznam zmien."""
     zmeny = []
+    plany = {r["kluc"]: D.fromisoformat(posuny[r["kluc"]]["datum"]) if r["kluc"] in posuny
+             else D(dnes.year, int(r["mesiac"]), int(r["den"])) for r in udalosti}
+
+    def volny(k, d):
+        """Najbližší deň bez inej správy, najviac o 5 dní ďalej."""
+        obsadene = {x for kk, x in plany.items() if kk != k}
+        return next((d + den(i) for i in range(6) if d + den(i) not in obsadene), d)
     for r in udalosti:
         k, zvyk = r["kluc"], D(dnes.year, int(r["mesiac"]), int(r["den"]))
         p = posuny.get(k, {})
-        plan = D.fromisoformat(p["datum"]) if p else zvyk
+        plan, strop = plany[k], zvyk + den(NESKOR)
         if p.get("potvrdene") or plan < dnes or dnes < zvyk - den(SKOR):
             continue
         ano, nie = dokazy(k, zvyk, dnes, z)
         if len(ano) >= 2:
-            novy = {"datum": str(dnes), "potvrdene": True, "dovod": ano}
-        elif not ano and len(nie) >= 2 and plan < dnes + den(KROK) and plan < zvyk + den(NESKOR):
-            novy = {"datum": str(min(dnes + den(KROK), zvyk + den(NESKOR))), "potvrdene": False, "dovod": nie}
+            # Až zajtra, aby si aplikácie stihli súbor stiahnuť.
+            novy = {"datum": str(min(volny(k, dnes + den(1)), plan)), "potvrdene": True, "dovod": ano}
+        elif not ano and len(nie) >= 2 and dnes < plan <= dnes + den(KROK) and plan < strop:
+            novy = {"datum": str(min(volny(k, dnes + den(KROK + 1)), strop)), "potvrdene": False, "dovod": nie}
         else:
             continue
         novy["zmenene"] = f"{dnes:%Y%m%d}T060000Z"
-        posuny[k] = novy
+        posuny[k], plany[k] = novy, D.fromisoformat(novy["datum"])
         zmeny.append(f"{dnes} {r['nazov']}: {plan} -> {novy['datum']} ({'; '.join(novy['dovod'])})")
     return zmeny
 
@@ -275,7 +294,7 @@ def main():
             subor.write_text(json.dumps(vsetky, ensure_ascii=False, indent=1) + "\n", "utf-8")
             # Zápis pri každej kontrole drží rozvrh na GitHube nažive (vypína sa po 60 dňoch bez zmeny).
             (HERE / "stav.json").write_text(json.dumps({"kontrola": str(dnes), "zmeny": zmeny, "chyby": chyby}, ensure_ascii=False, indent=1) + "\n", "utf-8")
-            generuj.main([dnes.year] + ([dnes.year + 1] if dnes.month >= 10 else []))
+            generuj.main(sorted({max(2027, dnes.year), max(2027, dnes.year + (dnes.month >= 10))}))
     for c in chyby:
         print("CHYBA", c, file=sys.stderr)
 
