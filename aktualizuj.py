@@ -35,8 +35,13 @@ SLEDOVANE = {
     "jezkovia-budenie": ("Erinaceus", ZAPAD, True, ()), "zeriavy": ("Grus grus", ZAPAD, False, ()),
     "husi-prilet": ("Anser", ZAPAD, False, ()),
 }
-KANALY = ["https://chkomalekarpaty.sopsr.sk/feed/", "https://chkobielekarpaty.sopsr.sk/feed/", "https://daphne.sk/feed/",
-          "https://www.teraz.sk/rss/regiony.rss", "https://www.teraz.sk/rss/slovensko.rss", "https://www.teraz.sk/rss/magazin.rss"]
+# Spoločné zdroje. Každý článok sa porovnáva so všetkými správami. Weby bez RSS alebo so zákazom v robots.txt tu nie sú.
+KANALY = [f"https://{u}" for u in """
+    chkomalekarpaty.sopsr.sk/feed/ chkobielekarpaty.sopsr.sk/feed/ chkozahorie.sopsr.sk/feed/ chkoponitrie.sopsr.sk/feed/
+    chkodunajskeluhy.sopsr.sk/feed/ rcoppresov.sopsr.sk/feed/ www.sopsr.sk/feed/ daphne.sk/feed/ broz.sk/feed/
+    www.teraz.sk/rss/regiony.rss www.teraz.sk/rss/slovensko.rss www.teraz.sk/rss/magazin.rss spravy.stvr.sk/feed/
+    www.povetrie.sk/feed/ www.meteopress.sk/feed/ www.imeteo.sk/rss/news www.ivcelarskepotreby.sk/?format=feed&type=rss
+    www.petrus.sk/core/rss/blog/ www.roy.sk/e/rss/news www.sav.sk/rss/ fajront.sk/feed/""".split()]
 D = dt.date
 den = lambda n: dt.timedelta(n)
 
@@ -143,8 +148,8 @@ def clanky(chyby, dnes):
 def precitaj(zoznam, udalosti, chyby):
     """Spoločné zdroje: každý článok sa porovná so všetkými správami, nielen s tou, pri ktorej je web uvedený."""
     out = {}
-    for i in range(0, len(zoznam), 40):
-        for k, v in copilot(zoznam[i:i + 40], udalosti, chyby).items():
+    for i in range(0, len(zoznam), 80):
+        for k, v in copilot(zoznam[i:i + 80], udalosti, chyby).items():
             out.setdefault(k, []).extend(v)
     return out
 
