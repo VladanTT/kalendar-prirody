@@ -10,7 +10,7 @@ C = [("Do Trnavy sa vrátili prvé bociany", "Na komíne v Špačinciach dnes pr
      ("Pred desiatimi rokmi kvitli čerešne už v marci", "Pozreli sme sa do archívu na rok 2017.")]
 u = list(csv.DictReader(open("ukazy.csv", encoding="utf-8"), delimiter=";"))
 ch = []
-v = a.copilot([{"id": i + 1, "datum": "2027-03-20", "titulok": t, "popis": p} for i, (t, p) in enumerate(C)], u, ch)
+v = a.copilot([{"id": i + 1, "web": "skuska.sk", "datum": "2027-03-20", "titulok": t, "popis": p} for i, (t, p) in enumerate(C)], u, ch)
 print(json.dumps(v, ensure_ascii=False), ch)
 assert set(v) == {"bociany-prilet", "poniklece"}, "Copilot to vyhodnotil inak"
 print("Copilot vyhodnotil skúšobné články správne.")

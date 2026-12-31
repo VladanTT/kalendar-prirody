@@ -7,7 +7,7 @@
 Pravidlá: posun potrebuje dva rôzne zdroje a zmestí sa do daných hraníc.
 Keď zdroj vypadne, nič sa podľa neho neposúva. Minulé dni sa nemenia.
 """
-import argparse, csv, datetime as dt, html, json, pathlib, re, subprocess, sys, tempfile, time
+import argparse, csv, datetime as dt, difflib, html, json, pathlib, re, subprocess, sys, tempfile, time
 import urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
 import generuj
@@ -23,14 +23,14 @@ Zlaté Moravce|Bánovce nad Bebravou|Ilava|Myjava|Nové Mesto nad Váhom|Partiz�
 Púchov|Trenčín""".replace("\n", "").split("|"))
 # kľúč: (číslo alebo názov druhu na iNaturaliste, kraje, riadi sa teplom, názvy na včelstvo.sk)
 SLEDOVANE = {
-    "snezienky": (51606, ZAPAD, True, ()), "skovranky": (7347, ZAPAD, False, ()),
+    "snezienky": (51606, ZAPAD, True, ("Snežienka",)), "skovranky": (7347, ZAPAD, False, ()),
     "lieska": (54491, ZAPAD, True, ("Lieska obyčajná",)), "bociany-prilet": (4733, ZAPAD, False, ()),
-    "zaby": (20979, ZAPAD, True, ()), "poniklece": (57401, ZAPAD, True, ()),
+    "zaby": (20979, ZAPAD, True, ()), "poniklece": (57401, ZAPAD, True, ("Poniklec",)),
     "safrany": (55770, TATRY, True, ()), "pupavy": (47603, ZAPAD, True, ("Púpava lekárska",)),
     "lastovicky-prilet": (11901, ZAPAD, False, ()), "ceresne": (61964, ZAPAD, True, ("Čerešňa vtáčia",)),
     "kukucka": (1907, ZAPAD, False, ()), "jablone": (54500, ZAPAD, True, ("Jabloň",)),
     "dazdovniky-prilet": (6638, ZAPAD, False, ()), "agat": (56088, ZAPAD, True, ("Agát biely",)),
-    "lipa": (54856, ZAPAD, True, ("Lipa malolistá", "Lipa veľkolistá")), "svetlusky": (47731, ZAPAD, True, ()),
+    "lipa": (54856, ZAPAD, True, ("Lipa",)), "svetlusky": (47731, ZAPAD, True, ()),
     "motyle": ("Gonepteryx rhamni", ZAPAD, True, ()), "cmeliaky": ("Bombus", ZAPAD, True, ()),
     "jezkovia-budenie": ("Erinaceus", ZAPAD, True, ()), "zeriavy": ("Grus grus", ZAPAD, False, ()),
     "husi-prilet": ("Anser", ZAPAD, False, ()),
@@ -133,11 +133,29 @@ def clanky(chyby, dnes):
                 kedy = dt.datetime.strptime(it.findtext("pubDate").strip()[:16].split(", ")[1].strip(), "%d %b %Y").date()
                 if dnes - den(10) <= kedy <= dnes:
                     popis = html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(it.findtext("description") or "")))
-                    out.append({"id": len(out) + 1, "datum": str(kedy), "titulok": it.findtext("title").strip(),
+                    out.append({"id": len(out) + 1, "web": urllib.parse.urlsplit(u).netloc.removeprefix("www."), "datum": str(kedy), "titulok": it.findtext("title").strip(),
                                 "popis": re.sub(r"\s+", " ", popis).strip()[:600]})
         except Exception as e:
             chyby.append(f"{u}: {e!r}")
     return out
+
+
+def precitaj(zoznam, udalosti, chyby):
+    """Spoločné zdroje: každý článok sa porovná so všetkými správami, nielen s tou, pri ktorej je web uvedený."""
+    out = {}
+    for i in range(0, len(zoznam), 40):
+        for k, v in copilot(zoznam[i:i + 40], udalosti, chyby).items():
+            out.setdefault(k, []).extend(v)
+    return out
+
+
+def nezavisle(najdene):
+    """Najviac dva články z rôznych webov. Prevzatá správa s podobným titulkom sa neráta dvakrát."""
+    out = []
+    for web, titulok in najdene:
+        if all(web != w and difflib.SequenceMatcher(None, titulok.lower(), t.lower()).ratio() < 0.6 for w, t in out):
+            out.append((web, titulok))
+    return [f"{w}: {t}" for w, t in out[:2]]
 
 
 def copilot(zoznam, udalosti, chyby):
@@ -166,7 +184,7 @@ def copilot(zoznam, udalosti, chyby):
             c = podla_id.get(x.get("id"))
             if c and x.get("kluc") in kluce and len(norm(str(x.get("citat")))) >= 12 \
                     and norm(str(x["citat"])) in norm(c["titulok"] + " " + c["popis"]):
-                out.setdefault(x["kluc"], []).append(c["titulok"])
+                out.setdefault(x["kluc"], []).append((c["web"], c["titulok"]))
         return out
     except Exception as e:
         chyby.append(f"Copilot: {e!r}")
@@ -198,7 +216,7 @@ def nacitaj(rok, do, chyby, s_clankami, udalosti):
     except Exception as e:
         chyby.append(f"vcelstvo.sk: {e!r}")
     if s_clankami:
-        z["clanky"] = copilot(clanky(chyby, do), udalosti, chyby)
+        z["clanky"] = precitaj(clanky(chyby, do), udalosti, chyby)
     return z
 
 
@@ -221,15 +239,14 @@ def dokazy(k, zvyk, dnes, z):
                 treba = sum(minule) / len(minule)
                 (ano if teraz >= treba else nie).append(f"počasie: teplo {teraz:.0f} z {treba:.0f}")
         if vcely and z["vcelstvo"]:
-            h = [o for r, o, d in z["vcelstvo"] if r in vcely and o in OKRESY and zvyk - den(SKOR + 4) <= d <= dnes]
+            h = [o for r, o, d in z["vcelstvo"] if r.startswith(vcely) and o in OKRESY and zvyk - den(SKOR + 4) <= d <= dnes]
             if h:
                 ano.append("včelstvo.sk: " + ", ".join(sorted(set(h))))
     if k == "bociany-prilet" and z["bociany"]:
         n = sum(v for d, v in z["bociany"].items() if dnes - den(7) < d <= dnes)
         if n >= 5:
             ano.append(f"bociany.sk: {n} príletov za týždeň")
-    if z["clanky"].get(k):
-        ano.append("článok: " + z["clanky"][k][0])
+    ano += nezavisle(z["clanky"].get(k, []))
     return ano, nie
 
 
