@@ -13,12 +13,3 @@ jobs:
         with: {persist-credentials: false}
       - name: Zdroje
         run: python3 skuska/sonda.py
-      - name: Copilot
-        if: always()
-        env:
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-        run: |
-          test -n "$COPILOT_GITHUB_TOKEN" && echo "kľúč je nastavený" || echo "KĽÚČ CHÝBA"
-          npm install -g @github/copilot@1.0.129 >/dev/null 2>&1
-          mkdir -p /tmp/prazdny && cd /tmp/prazdny
-          copilot -p 'Odpovedz iba týmto JSON: {"ok": true}' --available-tools= --disable-builtin-mcps --no-ask-user
