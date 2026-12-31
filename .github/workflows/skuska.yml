@@ -1,15 +1,28 @@
-name: Skúška
+name: Skúška nanečisto
 on:
   push:
     branches: [skuska]
 permissions:
   contents: read
 jobs:
-  sonda:
+  prehratie:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
-      - name: Zdroje
-        run: python3 skuska/sonda.py
+      - run: python3 aktualizuj.py --prehraj 2026
+      - run: python3 aktualizuj.py --prehraj 2025
+  dnes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: npm install -g @github/copilot@1.0.129 >/dev/null 2>&1
+      - name: Dnešná kontrola bez zápisu a Copilot na skúšobných článkoch
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          python3 aktualizuj.py
+          python3 test_copilot.py
