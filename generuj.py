@@ -2,7 +2,7 @@
 import csv, datetime as dt, pathlib, sys
 
 HERE = pathlib.Path(__file__).parent
-STAMP = "20261227T130000Z"  # zvýšiť pri každej zmene textov alebo dní
+STAMP = "20261231T081000Z"  # zvýšiť pri každej zmene textov alebo dní
 
 
 def esc(s):
