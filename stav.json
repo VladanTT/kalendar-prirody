@@ -2,6 +2,7 @@
  "kontrola": "2027-01-01",
  "zmeny": [],
  "chyby": [
-  "bociany.sk: ValueError('na stránke nie je tabuľka príletov')"
+  "bociany.sk: ValueError('na stránke nie je tabuľka príletov')",
+  "https://www.povetrie.sk/feed/: URLError(TimeoutError('timed out'))"
  ]
 }
