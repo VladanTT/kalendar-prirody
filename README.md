@@ -14,7 +14,7 @@ Dátumy sú stredy obvyklého obdobia. Ak aspoň dva zdroje potvrdia iný termí
 
 ## Automatická aktualizácia
 
-Beží na GitHube každé tri dni, až keď je v hlavnej vetve `main`.
+Kontroluje každé tri dni z hlavnej vetvy `main`. GitHub sa zobudí denne, aby sa vynechaná kontrola dobehla na druhý deň.
 
 - Zdroje sú spoločné: pozorovania z iNaturalist, teploty z Open-Meteo, bociany.sk, vcelstvo.sk a články z webov v `KANALY`. Každý článok sa porovná so všetkými správami.
 - Články číta Copilot bez nástrojov, jeho odpoveď sa overí podľa presného citátu.

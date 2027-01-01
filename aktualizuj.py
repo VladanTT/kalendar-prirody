@@ -290,11 +290,23 @@ def krok(dnes, udalosti, posuny, z):
     return zmeny
 
 
+def treba(dnes, subor):
+    """Prešli od poslednej kontroly aspoň tri dni? Ak sa to nedá zistiť, radšej áno."""
+    try:
+        return (dnes - D.fromisoformat(json.loads(subor.read_text("utf-8"))["kontrola"])).days >= KROK
+    except (OSError, ValueError, KeyError):
+        return True
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--zapis", action="store_true")
     a.add_argument("--prehraj", type=int)
+    a.add_argument("--treba", action="store_true")
     a = a.parse_args()
+    if a.treba:
+        print("true" if treba(D.today(), HERE / "stav.json") else "false")
+        return
     with open(HERE / "ukazy.csv", encoding="utf-8", newline="") as f:
         udalosti = list(csv.DictReader(f, delimiter=";"))
     chyby, dnes = [], D.today()

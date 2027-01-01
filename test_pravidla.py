@@ -27,4 +27,10 @@ c = {"inat": {}, "teplo": {}, "bociany": None, "vcelstvo": None}
 m = D(2027, 9, 5)
 assert skus(m, c | {"clanky": {"ruja": [("a.sk", "V horách sa začala ruja"), ("b.sk", "Jelene už ručia, hlásia lesníci")]}})["ruja"]["potvrdene"], "dva weby stačia pri každej správe"
 assert skus(m, c | {"clanky": {"ruja": [("a.sk", "V horách sa začala ruja"), ("b.sk", "V horách sa začala ruja.")]}}) == {}, "prevzatý článok sa neráta dvakrát"
+import pathlib, tempfile
+with tempfile.TemporaryDirectory() as t:
+    f = pathlib.Path(t) / "stav.json"
+    assert a.treba(D(2027, 1, 4), f), "bez záznamu sa kontroluje"
+    f.write_text('{"kontrola": "2027-01-01"}', "utf-8")
+    assert [a.treba(D(2027, 1, x), f) for x in (1, 2, 3, 4, 5)] == [False, False, False, True, True], "raz za tri dni, výpadok sa dobehne"
 print("Pravidlá sedia.")

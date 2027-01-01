@@ -1,8 +1,8 @@
-# Rozvrh platí až po presunutí do hlavnej vetvy main.
+# Zobudí sa denne, ale kontroluje až tri dni po poslednej kontrole. Keď GitHub spustenie vynechá, dobehne ho na druhý deň.
 name: Aktualizácia kalendára
 on:
   schedule:
-    - cron: "17 4 */3 * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,12 +16,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
-      - run: python3 test_pravidla.py
-      - run: npm install -g @github/copilot@1.0.129 || echo "Copilot sa nenainštaloval, pokračuje sa bez článkov"
-      - run: python3 aktualizuj.py --zapis
+      - name: Je čas na kontrolu?
+        id: cas
+        run: echo "ano=$(python3 aktualizuj.py --treba)" | tee -a "$GITHUB_OUTPUT"
+      - if: steps.cas.outputs.ano == 'true' || github.event_name == 'workflow_dispatch'
+        run: python3 test_pravidla.py
+      - if: steps.cas.outputs.ano == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm install -g @github/copilot@1.0.129 || echo "Copilot sa nenainštaloval, pokračuje sa bez článkov"
+      - if: steps.cas.outputs.ano == 'true' || github.event_name == 'workflow_dispatch'
+        run: python3 aktualizuj.py --zapis
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-      - name: Uložiť
+      - if: steps.cas.outputs.ano == 'true' || github.event_name == 'workflow_dispatch'
+        name: Uložiť
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,7 +39,8 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git pull --rebase origin main && git push origin HEAD:main
       # Zápis robota sám nespustí zverejnenie stránky (pravidlo GitHubu), preto si ho treba vyžiadať.
-      - name: Zverejniť
+      - if: steps.cas.outputs.ano == 'true' || github.event_name == 'workflow_dispatch'
+        name: Zverejniť
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
